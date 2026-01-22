@@ -1,0 +1,8 @@
+<resources>
+    <color name="lol_dark_blue">#091428</color>
+    <color name="lol_gold">#C89B3C</color>
+    <color name="lol_text_light">#F0E6D2</color>
+    <color name="lol_card_bg">#1E2328</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+</resources>
