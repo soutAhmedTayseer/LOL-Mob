@@ -27,7 +27,6 @@ public class ChampionListFragment extends Fragment {
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        // Inflate the SPECIFIC fragment layout, not activity_main
         View view = inflater.inflate(R.layout.fragment_champion_list, container, false);
 
         recyclerView = view.findViewById(R.id.recyclerView);

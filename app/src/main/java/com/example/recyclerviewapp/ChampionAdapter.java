@@ -20,9 +20,8 @@ public class ChampionAdapter extends RecyclerView.Adapter<ChampionAdapter.ViewHo
     private final List<Champion> champions;
     private final List<Champion> championsFull;
     private final Context context;
-    private final FragmentManager fragmentManager; // Added for fragment navigation
+    private final FragmentManager fragmentManager;
 
-    // Updated constructor to include FragmentManager
     public ChampionAdapter(List<Champion> champions, Context context, FragmentManager fragmentManager) {
         this.champions = champions;
         this.championsFull = new ArrayList<>(champions);
@@ -59,7 +58,6 @@ public class ChampionAdapter extends RecyclerView.Adapter<ChampionAdapter.ViewHo
         holder.tvName.setText(champ.name);
         holder.tvTitle.setText(champ.title);
 
-        // Styling from original code
         holder.tvName.setTextColor(context.getResources().getColor(R.color.lol_gold));
         holder.tvTitle.setTextColor(context.getResources().getColor(R.color.lol_text_light));
         holder.itemView.setBackgroundColor(context.getResources().getColor(R.color.lol_card_bg));
@@ -67,11 +65,9 @@ public class ChampionAdapter extends RecyclerView.Adapter<ChampionAdapter.ViewHo
         String imageUrl = "https://ddragon.leagueoflegends.com/cdn/16.1.1/img/champion/" + champ.image.full;
         Glide.with(context).load(imageUrl).into(holder.imgIcon);
 
-        // Merged Fragment Transaction Logic
         holder.itemView.setOnClickListener(v -> {
             String tags = (champ.tags != null) ? TextUtils.join(", ", champ.tags) : "No tags";
 
-            // Create the fragment instance using the arguments pattern
             Fragment detailFragment = ChampionDetailFragment.newInstance(
                     champ.name,
                     champ.blurb,
@@ -79,7 +75,6 @@ public class ChampionAdapter extends RecyclerView.Adapter<ChampionAdapter.ViewHo
                     tags
             );
 
-            // Perform the fragment swap
             fragmentManager.beginTransaction()
                     .replace(R.id.fragment_container, detailFragment)
                     .addToBackStack(null)

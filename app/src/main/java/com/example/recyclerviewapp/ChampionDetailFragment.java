@@ -14,13 +14,11 @@ import com.bumptech.glide.Glide;
 
 public class ChampionDetailFragment extends Fragment {
 
-    // Arguments keys
     private static final String ARG_NAME = "name";
     private static final String ARG_BLURB = "blurb";
     private static final String ARG_ID = "id";
     private static final String ARG_TAGS = "tags";
 
-    // Static factory method to create a new instance with arguments
     public static ChampionDetailFragment newInstance(String name, String blurb, String id, String tags) {
         ChampionDetailFragment fragment = new ChampionDetailFragment();
         Bundle args = new Bundle();
@@ -59,7 +57,6 @@ public class ChampionDetailFragment extends Fragment {
             }
         }
 
-        // Back button pops the fragment off the stack
         btnBack.setOnClickListener(v -> {
             if (getParentFragmentManager() != null) {
                 getParentFragmentManager().popBackStack();
