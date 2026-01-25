@@ -10,7 +10,7 @@ public class Champion {
     public List<String> tags;
     public ImageInfo image;
 
-    public class ImageInfo {
+    public static class ImageInfo {
         public String full;
     }
 }
